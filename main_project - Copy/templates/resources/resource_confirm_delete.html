@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete Resource{% endblock %}
+
+{% block content %}
+<h2>Delete Resource</h2>
+<p>Are you sure you want to delete <strong>{{ resource.title }}</strong>?</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Yes, delete</button>
+  <a href="{% url 'resources:resource_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

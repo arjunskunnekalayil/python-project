@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}My Resources{% endblock %}
+
+{% block content %}
+<h2>My Resources</h2>
+<a href="{% url 'resources:resource_create' %}" class="btn btn-primary mb-3">Add Resource</a>
+
+<table class="table table-striped">
+  <tr>
+    <th>Title</th>
+    <th>Skill</th>
+    <th>Type</th>
+    <th>Link</th>
+    <th>Actions</th>
+  </tr>
+  {% for resource in resources %}
+  <tr>
+    <td>{{ resource.title }}</td>
+    <td>{{ resource.skill.name }}</td>
+    <td>{{ resource.type }}</td>
+    <td>
+      {% if resource.link %}
+        <a href="{{ resource.link }}" target="_blank">Open</a>
+      {% else %}
+        No link
+      {% endif %}
+    </td>
+    <td>
+      <a href="{% url 'resources:resource_update' resource.pk %}" class="btn btn-sm btn-warning">Edit</a>
+      <a href="{% url 'resources:resource_delete' resource.pk %}" class="btn btn-sm btn-danger">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5" class="text-center">No resources added yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

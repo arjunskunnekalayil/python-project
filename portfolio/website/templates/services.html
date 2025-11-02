@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<h1>About Me</h1>
+
+<p>Hello! I’m Arjun, a passionate web developer with experience in building personal and business websites using Django, HTML, CSS, and JavaScript.</p>
+
+<p>I enjoy creating clean, responsive designs and meaningful digital experiences. My goal is to combine technical skill with creative vision to help individuals and businesses stand out online.</p>
+
+<h2>Skills</h2>
+<ul>
+    <li>✅ Django & Python (backend)</li>
+    <li>✅ HTML, CSS, JavaScript (frontend)</li>
+    <li>✅ Google Sheets API & API integrations</li>
+    <li>✅ Responsive Design (mobile-first)</li>
+</ul>
+
+<p>If you’d like to collaborate, feel free to reach out via the <a href="{% url 'contact' %}">Contact</a> page!</p>
+{% endblock %}

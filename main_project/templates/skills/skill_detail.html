@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ skill.name }}</h2>
+    <p><strong>Level:</strong> {{ skill.level }}</p>
+    <p><strong>Category:</strong> {{ skill.category }}</p>
+    <p><strong>Description:</strong> {{ skill.description|default:"No description provided." }}</p>
+
+    <a href="{% url 'skills:skill_update' skill.pk %}" class="btn btn-warning">Edit</a>
+    <a href="{% url 'skills:skill_delete' skill.pk %}" class="btn btn-danger">Delete</a>
+    <a href="{% url 'skills:skill_list' %}" class="btn btn-secondary">Back to Skills</a>
+</div>
+{% endblock %}

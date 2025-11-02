@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Portfolio{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        #popup {
+            display: none;
+            position: fixed;
+            top: 20%;
+            left: 30%;
+            width: 40%;
+            background-color: white;
+            border: 2px solid #444;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        #popup-close {
+            background-color: #333;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Connect with me:</p>
+        <a href="https://facebook.com/" target="_blank">Facebook</a> |
+        <a href="https://twitter.com/" target="_blank">Twitter</a> |
+        <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+    </footer>
+
+    <div id="popup">
+        <button id="popup-close" onclick="document.getElementById('popup').style.display='none'">X</button>
+        <h3>Stay Updated!</h3>
+        <p>Subscribe or contact me for special offers or project updates.</p>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                document.getElementById('popup').style.display = 'block';
+            }, 3000);
+        };
+    </script>
+
+</body>
+</html>

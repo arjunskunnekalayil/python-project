@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}My Plans{% endblock %}
+
+{% block content %}
+<h2>My Plans</h2>
+<a href="{% url 'planner:plan_create' %}" class="btn btn-primary mb-3">Add Plan</a>
+
+<table class="table table-striped">
+  <tr>
+    <th>Title</th>
+    <th>Skill</th>
+    <th>Target Date</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+  {% for plan in plans %}
+  <tr>
+    <td>{{ plan.title }}</td>
+    <td>{{ plan.skill.name }}</td>
+    <td>{{ plan.target_date }}</td>
+    <td>
+      {% if plan.completed %}
+        <span class="badge bg-success">Completed</span>
+      {% else %}
+        <span class="badge bg-warning">Pending</span>
+      {% endif %}
+    </td>
+    <td>
+      <a href="{% url 'planner:plan_update' plan.pk %}" class="btn btn-sm btn-warning">Edit</a>
+      <a href="{% url 'planner:plan_delete' plan.pk %}" class="btn btn-sm btn-danger">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5" class="text-center">No plans created yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
